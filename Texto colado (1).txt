@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="pt" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soluciona IA | Automação e Inteligência Artificial Premium</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f3ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            cyan: '#06b6d4',
+                            violet: '#8b5cf6',
+                            emerald: '#10b981',
+                            pink: '#ec4899',
+                            dark: '#030712',
+                            surface: '#0B0F19',
+                            card: '#111827',
+                            border: 'rgba(255, 255, 255, 0.08)',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                        'shimmer': 'shimmer 2.5s infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        glow: {
+                            '0%': { opacity: '0.4', filter: 'drop-shadow(0 0 15px rgba(99, 102, 241, 0.4))' },
+                            '100%': { opacity: '0.8', filter: 'drop-shadow(0 0 35px rgba(139, 92, 246, 0.8))' },
+                        },
+                        shimmer: {
+                            '100%': { transform: 'translateX(100%)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Icons (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Modern Glassmorphism & Custom Effects */
+        body {
+            background-color: #030712;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        .bg-radial-glow {
+            background: radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.05) 45%, transparent 70%);
+        }
+
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-panel-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-panel-hover:hover {
+            background: rgba(24, 32, 50, 0.85);
+            border-color: rgba(139, 92, 246, 0.35);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.2);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-text-accent {
+            background: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glow-button {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .glow-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent 0%, rgba(99, 102, 241, 0.8) 25%, transparent 50%, rgba(168, 85, 247, 0.8) 75%, transparent 100%);
+            animation: spin 6s linear infinite;
+            z-index: -2;
+        }
+
+        .glow-button::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            background: #090d16;
+            border-radius: inherit;
+            z-index: -1;
+            transition: background 0.3s;
+        }
+
+        .glow-button:hover::after {
+            background: #111827;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+
+        /* Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Workflow Line Animation */
+        .pulse-line {
+            stroke-dasharray: 8;
+            animation: dash 20s linear infinite;
+        }
+
+        @keyframes dash {
+            to { stroke-dashoffset: -1000; }
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Background Canvas Ambient Glows -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-[600px] h-[600px] bg-brand-500/10 rounded-full blur-[140px]"></div>
+        <div class="absolute top-1/3 -right-40 w-[700px] h-[700px] bg-brand-violet/10 rounded-full blur-[160px]"></div>
+        <div class="absolute -bottom-40 left-1/3 w-[600px] h-[600px] bg-brand-cyan/10 rounded-full blur-[140px]"></div>
+        <div class="absolute inset-0 bg-grid-pattern opacity-40"></div>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto">
+            <nav class="glass-panel rounded-full px-6 py-3 flex items-center justify-between transition-all duration-300">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 via-brand-violet to-brand-cyan p-[1px] transition-transform duration-300 group-hover:scale-105">
+                        <div class="w-full h-full bg-brand-dark rounded-[11px] flex items-center justify-center">
+                            <i class="fa-solid fa-brain text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-brand-cyan text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-lg tracking-tight text-white flex items-center gap-1.5">
+                            Soluciona <span class="gradient-text-accent font-extrabold">IA</span>
+                        </span>
+                        <span class="text-[10px] text-slate-400 tracking-wider uppercase font-mono -mt-1">Enterprise AI</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu Nav -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#solucoes" class="hover:text-white transition-colors">Soluções</a>
+                    <a href="#recursos" class="hover:text-white transition-colors">Recursos</a>
+                    <a href="#integracoes" class="hover:text-white transition-colors">Integrações</a>
+                    <a href="#demonstracao" class="hover:text-white transition-colors">Demonstração</a>
+                    <a href="#depoimentos" class="hover:text-white transition-colors">Casos de Sucesso</a>
+                </div>
+
+                <!-- CTA Action Buttons -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#demonstracao" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">
+                        Iniciar Sessão
+                    </a>
+                    <a href="#demonstracao" class="glow-button rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-lg flex items-center gap-2 group">
+                        <span>Agendar Demo</span>
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1 text-brand-cyan"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-slate-300 hover:text-white p-2">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobileMenu" class="hidden md:hidden max-w-7xl mx-auto mt-2 px-2">
+            <div class="glass-panel rounded-2xl p-6 flex flex-col gap-4 text-slate-200">
+                <a href="#solucoes" class="py-2 border-b border-white/5 hover:text-brand-500 transition-colors">Soluções</a>
+                <a href="#recursos" class="py-2 border-b border-white/5 hover:text-brand-500 transition-colors">Recursos</a>
+                <a href="#integracoes" class="py-2 border-b border-white/5 hover:text-brand-500 transition-colors">Integrações</a>
+                <a href="#demonstracao" class="py-2 border-b border-white/5 hover:text-brand-500 transition-colors">Demonstração</a>
+                <a href="#depoimentos" class="py-2 hover:text-brand-500 transition-colors">Casos de Sucesso</a>
+                <div class="pt-4 flex flex-col gap-3">
+                    <a href="#demonstracao" class="w-full text-center py-3 rounded-xl bg-gradient-to-r from-brand-500 to-brand-violet text-white font-medium">
+                        Agendar Demonstração
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-36 pb-20 md:pt-48 md:pb-32 overflow-hidden z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center text-center max-w-4xl mx-auto">
+                
+                <!-- High-Tech Badge -->
+                <div class="reveal active inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-brand-500/30 text-xs font-mono text-slate-300 mb-8 shadow-inner shadow-brand-500/20">
+                    <span class="flex h-2 w-2 rounded-full bg-brand-cyan animate-ping"></span>
+                    <span class="text-brand-cyan font-semibold">Soluciona IA 2.0</span>
+                    <span class="text-slate-500">|</span>
+                    <span class="text-slate-300">Automação de Próxima Geração</span>
+                    <i class="fa-solid fa-sparkles text-brand-violet ml-1"></i>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="reveal active text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-8 leading-[1.1]">
+                    Eleve o seu negócio com <br class="hidden sm:inline"/>
+                    <span class="gradient-text">Agentes de IA Autónomos</span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="reveal active text-lg sm:text-xl text-slate-400 mb-10 max-w-2xl leading-relaxed font-normal">
+                    Transformamos o atendimento, qualificação de leads e fluxos operacionais da sua empresa em motores de crescimento continuo através de inteligência artificial avançada.
+                </p>
+
+                <!-- Hero CTAs -->
+                <div class="reveal active flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mb-16">
+                    <a href="#demonstracao" class="w-full sm:w-auto glow-button rounded-full px-8 py-4 text-base font-semibold text-white shadow-2xl flex items-center justify-center gap-3 group">
+                        <i class="fa-solid fa-bolt text-brand-cyan"></i>
+                        <span>Agendar Demonstração Gratuita</span>
+                        <i class="fa-solid fa-arrow-right text-sm transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                    
+                    <a href="#solucoes" class="w-full sm:w-auto glass-panel glass-panel-hover rounded-full px-8 py-4 text-base font-semibold text-slate-200 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-play text-brand-500"></i>
+                        <span>Ver Como Funciona</span>
+                    </a>
+                </div>
+
+                <!-- Metrics Strip -->
+                <div class="reveal active grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 w-full max-w-3xl glass-panel rounded-2xl p-6 border border-white/10 mb-16">
+                    <div class="flex flex-col items-center p-2">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-white font-mono">99.8%</span>
+                        <span class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Precisão de Resposta</span>
+                    </div>
+                    <div class="flex flex-col items-center p-2 border-l border-white/5">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-brand-cyan font-mono">+300%</span>
+                        <span class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Conversão de Leads</span>
+                    </div>
+                    <div class="flex flex-col items-center p-2 border-l border-white/5">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-white font-mono">&lt; 2s</span>
+                        <span class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Tempo de Resposta</span>
+                    </div>
+                    <div class="flex flex-col items-center p-2 border-l border-white/5">
+                        <span class="text-2xl sm:text-3xl font-extrabold text-brand-violet font-mono">24/7</span>
+                        <span class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Operação Contínua</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- HERO VISUAL / INTERACTIVE ABSTRACT AI HUD -->
+            <div class="reveal relative max-w-5xl mx-auto mt-4">
+                <div class="absolute -inset-1 bg-gradient-to-r from-brand-500 via-brand-violet to-brand-cyan rounded-3xl opacity-30 blur-2xl animate-pulse-slow"></div>
+                
+                <div class="relative glass-panel rounded-2xl sm:rounded-3xl p-3 sm:p-6 border border-white/15 overflow-hidden shadow-2xl">
+                    <!-- Top Window Controls Bar -->
+                    <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10 text-xs font-mono text-slate-400">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
+                            <span class="ml-2 text-slate-500">soluciona-ai-agent-hub v2.4</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> Live Agent Active
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- HUD Content Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-left">
+                        
+                        <!-- Left Panel: Live Chat Simulation -->
+                        <div class="lg:col-span-7 bg-brand-dark/90 rounded-xl p-4 sm:p-5 border border-white/5 flex flex-col justify-between h-[360px]">
+                            <div class="flex items-center justify-between pb-3 border-b border-white/5">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-lg bg-brand-500/20 border border-brand-500/40 flex items-center justify-center text-brand-cyan">
+                                        <i class="fa-solid fa-robot text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs font-semibold text-white">Agente WhatsApp Soluciona</p>
+                                        <p class="text-[10px] text-slate-400">Atendimento e Agendamento em Tempo Real</p>
+                                    </div>
+                                </div>
+                                <span class="text-[10px] font-mono text-slate-500">WhatsApp API connected</span>
+                            </div>
+
+                            <!-- Chat Messages Feed -->
+                            <div class="space-y-3 my-auto py-2 text-xs">
+                                <!-- User Msg -->
+                                <div class="flex justify-end">
+                                    <div class="bg-brand-500/20 border border-brand-500/30 text-slate-200 rounded-2xl rounded-tr-none px-3.5 py-2 max-w-[80%]">
+                                        Olá, gostaria de saber se têm disponibilidade para demonstrar a solução de IA para a minha empresa amanhã às 15h?
+                                    </div>
+                                </div>
+                                <!-- AI Msg -->
+                                <div class="flex justify-start items-start gap-2">
+                                    <div class="w-6 h-6 rounded-md bg-brand-violet/20 border border-brand-violet/40 flex items-center justify-center text-brand-violet shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-sparkles text-[10px]"></i>
+                                    </div>
+                                    <div class="bg-slate-800/80 border border-white/10 text-slate-100 rounded-2xl rounded-tl-none px-3.5 py-2 max-w-[85%] space-y-2">
+                                        <p>Com certeza! Verifiquei o seu perfil e o calendário da equipa de especialistas. Temos essa vaga disponível amanhã às 15:00.</p>
+                                        <div class="p-2 bg-brand-dark/80 rounded-lg border border-brand-cyan/30 flex items-center justify-between">
+                                            <div class="flex items-center gap-2">
+                                                <i class="fa-solid fa-calendar-check text-brand-cyan"></i>
+                                                <span class="text-[11px] font-mono text-slate-300">Reunião Pré-Agendada em Google Calendar</span>
+                                            </div>
+                                            <span class="text-[10px] text-emerald-400 font-bold">Confirmado</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- AI Action Tag -->
+                                <div class="flex justify-center">
+                                    <span class="text-[10px] font-mono text-slate-400 bg-white/5 px-3 py-1 rounded-full border border-white/5 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-bolt text-amber-400"></i> Lead sincronizada no CRM + Notificação enviada por Email
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Input Placeholder -->
+                            <div class="pt-3 border-t border-white/5 flex items-center justify-between text-slate-500 text-xs">
+                                <span>Digitar como cliente...</span>
+                                <i class="fa-solid fa-paper-plane text-brand-500"></i>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Analytics & Workflow Visualization -->
+                        <div class="lg:col-span-5 flex flex-col gap-4">
+                            <!-- Live Workflow Visualizer -->
+                            <div class="bg-brand-dark/90 rounded-xl p-4 border border-white/5 flex-1">
+                                <span class="text-xs font-mono uppercase text-slate-400 block mb-3">Fluxo do Agente Ativo</span>
+                                <div class="space-y-2 text-xs">
+                                    <div class="flex items-center justify-between p-2 rounded-lg bg-white/5 border border-white/5">
+                                        <div class="flex items-center gap-2">
+                                            <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                                            <span class="text-slate-200">Entrada WhatsApp</span>
+                                        </div>
+                                        <i class="fa-solid fa-check text-emerald-400"></i>
+                                    </div>
+                                    <div class="flex items-center justify-between p-2 rounded-lg bg-brand-500/10 border border-brand-500/30">
+                                        <div class="flex items-center gap-2">
+                                            <i class="fa-solid fa-brain text-brand-cyan text-sm"></i>
+                                            <span class="text-white font-medium">Análise de Intenção GPT-4o</span>
+                                        </div>
+                                        <span class="text-[10px] font-mono text-brand-cyan">0.2s</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-2 rounded-lg bg-white/5 border border-white/5">
+                                        <div class="flex items-center gap-2">
+                                            <i class="fa-solid fa-database text-brand-violet text-sm"></i>
+                                            <span class="text-slate-200">Sincronização CRM & Cal</span>
+                                        </div>
+                                        <i class="fa-solid fa-spinner animate-spin text-brand-violet"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Real-time Stats Widget -->
+                            <div class="bg-gradient-to-br from-brand-500/20 to-brand-violet/20 rounded-xl p-4 border border-brand-500/30 flex items-center justify-between">
+                                <div>
+                                    <p class="text-[10px] font-mono uppercase text-slate-400">Atendimentos Hoje</p>
+                                    <p class="text-xl font-bold text-white font-mono">1,428 <span class="text-xs font-normal text-emerald-400">+24%</span></p>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-brand-cyan/20 border border-brand-cyan/40 flex items-center justify-center text-brand-cyan">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CLIENT LOGOS / TRUST BANNER -->
+    <section class="py-12 border-y border-white/5 relative z-10 bg-brand-dark/50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-xs font-mono uppercase tracking-widest text-slate-400 mb-8">
+                Tecnologia confiada por empresas inovadoras e líderes de setor
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-8 sm:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500 text-slate-400">
+                <span class="flex items-center gap-2 text-lg font-bold tracking-tight hover:text-white transition-colors">
+                    <i class="fa-solid fa-building-columns text-brand-500"></i> FINTECH CORE
+                </span>
+                <span class="flex items-center gap-2 text-lg font-bold tracking-tight hover:text-white transition-colors">
+                    <i class="fa-solid fa-stethoscope text-brand-cyan"></i> HEALTHIA
+                </span>
+                <span class="flex items-center gap-2 text-lg font-bold tracking-tight hover:text-white transition-colors">
+                    <i class="fa-solid fa-cart-shopping text-brand-violet"></i> NEXUS RETAIL
+                </span>
+                <span class="flex items-center gap-2 text-lg font-bold tracking-tight hover:text-white transition-colors">
+                    <i class="fa-solid fa-headset text-emerald-400"></i> LOGIC GLOBAL
+                </span>
+                <span class="flex items-center gap-2 text-lg font-bold tracking-tight hover:text-white transition-colors">
+                    <i class="fa-solid fa-scale-balanced text-amber-400"></i> LEX SMART
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUÇÕES / BENTO GRID FEATURES -->
+    <section id="solucoes" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="reveal text-xs font-mono uppercase tracking-widest text-brand-cyan mb-3">
+                    Arquitetura de Inteligência Artificial
+                </h2>
+                <p class="reveal text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-6">
+                    Soluções desenhadas para acelerar resultados reais
+                </p>
+                <p class="reveal text-slate-400 text-base sm:text-lg">
+                    Elimine tarefas repetitivas, melhore o tempo de resposta e escale a sua operação sem aumentar custos fixos.
+                </p>
+            </div>
+
+            <!-- Bento Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Card 1: Agentes de Atendimento 24/7 (Large Card) -->
+                <div class="reveal md:col-span-2 glass-panel glass-panel-hover rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl group-hover:bg-brand-500/20 transition-all"></div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-500/20 border border-brand-500/30 flex items-center justify-center text-brand-500 mb-6 text-xl">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Agentes de Atendimento Omnicanal</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Agentes de IA hiper-realistas capazes de entender o contexto, responder a dúvidas complexas, qualificar clientes e efetuar agendamentos no WhatsApp, site e redes sociais.
+                        </p>
+                    </div>
+                    
+                    <!-- Feature Visual Element -->
+                    <div class="bg-brand-dark/80 rounded-2xl p-4 border border-white/5 space-y-3 font-mono text-xs text-slate-300">
+                        <div class="flex items-center justify-between text-slate-400">
+                            <span>Status do Agente</span>
+                            <span class="text-emerald-400 flex items-center gap-1"><i class="fa-solid fa-circle text-[8px]"></i> Online</span>
+                        </div>
+                        <div class="p-2.5 bg-white/5 rounded-lg flex items-center justify-between">
+                            <span>Respostas Automatizadas com Linguagem Natural</span>
+                            <span class="text-brand-cyan">100% Personalizado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Automação de Workflows -->
+                <div class="reveal glass-panel glass-panel-hover rounded-3xl p-8 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-violet/20 border border-brand-violet/30 flex items-center justify-center text-brand-violet mb-6 text-xl">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Workflows Autónomos</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Conecte os seus sistemas internos e automatize processos operacionais de ponta a ponta sem intervenção humana.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-4 border-t border-white/5 text-xs text-brand-violet font-semibold">
+                        <span>Ver integrações suportadas</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Card 3: Qualificação Inteligente de Leads -->
+                <div class="reveal glass-panel glass-panel-hover rounded-3xl p-8 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-brand-cyan/20 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan mb-6 text-xl">
+                            <i class="fa-solid fa-filter-circle-dollar"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Qualificação Preditiva</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Filtre e priorize leads em tempo real com base no potencial de compra, histórico e dados comportamentais.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-4 border-t border-white/5 text-xs text-brand-cyan font-semibold">
+                        <span>Aumentar taxa de conversão</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Card 4: Análise de Dados e Relatórios (Large Card) -->
+                <div class="reveal md:col-span-2 glass-panel glass-panel-hover rounded-3xl p-8 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute -left-10 -bottom-10 w-64 h-64 bg-brand-cyan/10 rounded-full blur-3xl group-hover:bg-brand-cyan/20 transition-all"></div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6 text-xl">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-3">Análise de Sentimento & Dashboards Executivos</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Acompanhe em tempo real a satisfação dos clientes, motivos de objeção e métricas de desempenho com relatórios gerados automaticamente por IA.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/5 font-mono text-center">
+                        <div class="p-3 bg-white/5 rounded-xl">
+                            <p class="text-slate-400 text-[10px]">NPS Média</p>
+                            <p class="text-lg font-bold text-emerald-400">4.9 / 5.0</p>
+                        </div>
+                        <div class="p-3 bg-white/5 rounded-xl">
+                            <p class="text-slate-400 text-[10px]">Retenção</p>
+                            <p class="text-lg font-bold text-brand-cyan">+42%</p>
+                        </div>
+                        <div class="p-3 bg-white/5 rounded-xl">
+                            <p class="text-slate-400 text-[10px]">Custo por Lead</p>
+                            <p class="text-lg font-bold text-brand-violet">-65%</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECÇÃO DE INTEGRAÇÕES -->
+    <section id="integracoes" class="py-24 relative z-10 bg-brand-surface/80 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="reveal text-xs font-mono uppercase tracking-widest text-brand-violet mb-3">
+                    Conectividade Sem Costuras
+                </h2>
+                <p class="reveal text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-6">
+                    Integração total com o seu ecossistema existente
+                </p>
+                <p class="reveal text-slate-400 text-base sm:text-lg">
+                    A Soluciona IA conecta-se diretamente às ferramentas que a sua equipa já utiliza diariamente, sem complicações técnicas.
+                </p>
+            </div>
+
+            <!-- Interactive Integrations Visual Hub -->
+            <div class="reveal relative max-w-4xl mx-auto py-12">
+                
+                <!-- Central Node -->
+                <div class="flex flex-col items-center justify-center">
+                    
+                    <!-- Grid of Integration Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 w-full">
+                        
+                        <!-- Integration 1: WhatsApp -->
+                        <div class="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col items-center text-center group border-emerald-500/20">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-base">WhatsApp</h4>
+                            <span class="text-[11px] text-slate-400 mt-1 font-mono">Business API</span>
+                        </div>
+
+                        <!-- Integration 2: Google Calendar -->
+                        <div class="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col items-center text-center group border-blue-500/20">
+                            <div class="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 text-2xl mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-base">Google Cal</h4>
+                            <span class="text-[11px] text-slate-400 mt-1 font-mono">Agendamento 24/7</span>
+                        </div>
+
+                        <!-- Integration 3: Email (Gmail/Outlook) -->
+                        <div class="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col items-center text-center group border-amber-500/20">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-2xl mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-base">Email</h4>
+                            <span class="text-[11px] text-slate-400 mt-1 font-mono">Gmail / Outlook</span>
+                        </div>
+
+                        <!-- Integration 4: CRM -->
+                        <div class="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col items-center text-center group border-rose-500/20">
+                            <div class="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 text-2xl mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-base">CRMs</h4>
+                            <span class="text-[11px] text-slate-400 mt-1 font-mono">HubSpot / SalesForce</span>
+                        </div>
+
+                        <!-- Integration 5: OpenAI / LLMs -->
+                        <div class="glass-panel glass-panel-hover rounded-2xl p-6 flex flex-col items-center text-center group border-purple-500/20 col-span-2 sm:col-span-1">
+                            <div class="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-2xl mb-4 group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-base">OpenAI</h4>
+                            <span class="text-[11px] text-slate-400 mt-1 font-mono">GPT-4o / Claude 3.5</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Hub Connection Badge -->
+                    <div class="mt-12 inline-flex items-center gap-3 px-6 py-3 rounded-full glass-panel border border-brand-500/30 text-xs font-mono text-slate-300">
+                        <i class="fa-solid fa-network-wired text-brand-cyan"></i>
+                        <span>Sincronização bidirecional em tempo real por Webhooks e REST API</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CASOS DE SUCESSO / DEPOIMENTOS -->
+    <section id="depoimentos" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="reveal text-xs font-mono uppercase tracking-widest text-brand-cyan mb-3">
+                    Provas de Impacto
+                </h2>
+                <p class="reveal text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-6">
+                    O que dizem os nossos parceiros
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Testimonial 1 -->
+                <div class="reveal glass-panel glass-panel-hover rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 gap-1 text-sm mb-6">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed italic mb-8">
+                            "A Soluciona IA transformou o nosso atendimento comercial. O agente no WhatsApp responde a 80% das dúvidas em segundos e agenda reuniões diretamente na agenda do vendedor. O nosso volume de vendas subiu 45% em dois meses."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-6 border-t border-white/5">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-500 to-brand-cyan flex items-center justify-center font-bold text-white text-sm">
+                            MN
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-sm">Miguel Nogueira</p>
+                            <p class="text-xs text-slate-400">CEO, Nexus Tech Solutions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="reveal glass-panel glass-panel-hover rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 gap-1 text-sm mb-6">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed italic mb-8">
+                            "Integrámos a automação com o nosso CRM e email. Deixámos de perder leads por falta de resposta imediata. O nível de suporte da equipa da Soluciona IA é excecional."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-6 border-t border-white/5">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-violet to-brand-pink flex items-center justify-center font-bold text-white text-sm">
+                            CP
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-sm">Catarina Pinho</p>
+                            <p class="text-xs text-slate-400">Diretora de Operações, LexSmart</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="reveal glass-panel glass-panel-hover rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 gap-1 text-sm mb-6">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed italic mb-8">
+                            "A capacidade dos agentes entenderem linguagem natural e o contexto do cliente é surreal. É como ter um colaborador sénior a trabalhar 24 horas por dia."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-6 border-t border-white/5">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-400 to-brand-500 flex items-center justify-center font-bold text-white text-sm">
+                            RA
+                        </div>
+                        <div>
+                            <p class="font-bold text-white text-sm">Ricardo Almeida</p>
+                            <p class="text-xs text-slate-400">Fundador, HealthIA Clinic</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION DE DEMONSTRAÇÃO / CONVERSÃO CTA -->
+    <section id="demonstracao" class="py-24 relative z-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="reveal relative rounded-3xl p-8 sm:p-16 border border-brand-500/30 bg-gradient-to-br from-brand-dark via-brand-surface to-brand-card overflow-hidden shadow-2xl">
+                <!-- Background Ambient Light -->
+                <div class="absolute -top-32 -right-32 w-96 h-96 bg-brand-500/20 rounded-full blur-[100px]"></div>
+                <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-brand-cyan/20 rounded-full blur-[100px]"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+                    
+                    <!-- Left Copy -->
+                    <div class="lg:col-span-7 space-y-6 text-left">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-xs font-mono text-brand-cyan">
+                            <i class="fa-solid fa-rocket"></i> Transformação Digital
+                        </span>
+                        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                            Pronto para implementar IA de nível mundial no seu negócio?
+                        </h2>
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                            Agende uma demonstração personalizada com os nossos peritos em IA. Analisaremos o seu processo atual e apresentaremos uma proposta sob medida.
+                        </p>
+
+                        <div class="space-y-3 pt-2 text-sm text-slate-300">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-cyan"></i>
+                                <span>Demonstração prática ao vivo com os seus dados</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-cyan"></i>
+                                <span>Análise de ROI e estimativa de redução de custos</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-cyan"></i>
+                                <span>Sem compromisso ou custos de avaliação</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Form Container -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-panel p-6 sm:p-8 rounded-2xl border border-white/10 shadow-2xl">
+                            <h3 class="text-lg font-bold text-white mb-4">Agendar Sessão Estratégica</h3>
+                            
+                            <form id="leadForm" class="space-y-4 text-left">
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 mb-1">Nome Completo</label>
+                                    <input type="text" required placeholder="Ex: Alexandre Silva" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 mb-1">Email Profissional</label>
+                                    <input type="email" required placeholder="alexandre@suaempresa.com" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 mb-1">Telefone / WhatsApp</label>
+                                    <input type="tel" required placeholder="+351 910 000 000" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 mb-1">Dimensão da Empresa</label>
+                                    <select class="w-full px-4 py-3 rounded-xl bg-brand-dark border border-white/10 text-slate-300 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                        <option>1 a 10 colaboradores</option>
+                                        <option>11 a 50 colaboradores</option>
+                                        <option>51 a 200 colaboradores</option>
+                                        <option>200+ colaboradores</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="w-full glow-button rounded-xl py-3.5 text-sm font-semibold text-white shadow-lg flex items-center justify-center gap-2 mt-2">
+                                    <span>Solicitar Demonstração</span>
+                                    <i class="fa-solid fa-arrow-right text-xs text-brand-cyan"></i>
+                                </button>
+                            </form>
+
+                            <!-- Success Feedback Toast -->
+                            <div id="formSuccess" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs text-center font-medium">
+                                <i class="fa-solid fa-circle-check text-base mb-1 block"></i>
+                                Pedido recebido com sucesso! A nossa equipa entrará em contacto em menos de 2 horas.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- RODAPÉ PREMIUM COMPLETO -->
+    <footer class="border-t border-white/10 bg-brand-dark pt-16 pb-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-16">
+                
+                <!-- Col 1: Brand Info -->
+                <div class="lg:col-span-2 space-y-4">
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 via-brand-violet to-brand-cyan p-[1px]">
+                            <div class="w-full h-full bg-brand-dark rounded-[11px] flex items-center justify-center">
+                                <i class="fa-solid fa-brain text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-brand-cyan text-sm"></i>
+                            </div>
+                        </div>
+                        <span class="font-bold text-lg tracking-tight text-white">Soluciona <span class="gradient-text-accent font-extrabold">IA</span></span>
+                    </a>
+                    <p class="text-slate-400 text-sm max-w-sm leading-relaxed">
+                        Plataforma enterprise de inteligência artificial autónoma para otimização de atendimento, integração de processos e aceleração de receita.
+                    </p>
+
+                    <!-- System Status Indicator -->
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/5 text-xs text-slate-300 font-mono">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Sistemas a funcionar 100% (99.98% Uptime)</span>
+                    </div>
+                </div>
+
+                <!-- Col 2: Soluções -->
+                <div>
+                    <h4 class="text-xs font-mono uppercase text-slate-300 tracking-wider mb-4">Soluções</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#solucoes" class="hover:text-white transition-colors">Agentes WhatsApp</a></li>
+                        <li><a href="#solucoes" class="hover:text-white transition-colors">Qualificação de Leads</a></li>
+                        <li><a href="#solucoes" class="hover:text-white transition-colors">Automação de Agendamentos</a></li>
+                        <li><a href="#solucoes" class="hover:text-white transition-colors">Análise de Sentimento</a></li>
+                        <li><a href="#solucoes" class="hover:text-white transition-colors">Workflows no CRM</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Integrações -->
+                <div>
+                    <h4 class="text-xs font-mono uppercase text-slate-300 tracking-wider mb-4">Integrações</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#integracoes" class="hover:text-white transition-colors">WhatsApp Business API</a></li>
+                        <li><a href="#integracoes" class="hover:text-white transition-colors">Google Calendar & Meet</a></li>
+                        <li><a href="#integracoes" class="hover:text-white transition-colors">HubSpot / Salesforce</a></li>
+                        <li><a href="#integracoes" class="hover:text-white transition-colors">OpenAI GPT-4o</a></li>
+                        <li><a href="#integracoes" class="hover:text-white transition-colors">Zapier & Make</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Empresa & Legal -->
+                <div>
+                    <h4 class="text-xs font-mono uppercase text-slate-300 tracking-wider mb-4">Empresa</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Sobre Nós</a></li>
+                        <li><a href="#depoimentos" class="hover:text-white transition-colors">Casos de Estudo</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Segurança & RGPD</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Política de Privacidade</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contactos</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright & Socials Bar -->
+            <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>&copy; 2026 Soluciona IA. Todos os direitos reservados. Inteligência Artificial de Nível Enterprise.</p>
+                <div class="flex items-center gap-5 text-base">
+                    <a href="#" class="hover:text-brand-cyan transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="hover:text-brand-cyan transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" class="hover:text-brand-cyan transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-brand-cyan transition-colors"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        // Scroll Reveal Animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                reveals.forEach(el => {
+                    const elementTop = el.getBoundingClientRect().top;
+                    const elementVisible = 100;
+                    if (elementTop < windowHeight - elementVisible) {
+                        el.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Initial trigger
+
+            // Navbar Blur Background Shrink on Scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    navbar.classList.add('py-2');
+                    navbar.classList.remove('py-4');
+                } else {
+                    navbar.classList.add('py-4');
+                    navbar.classList.remove('py-2');
+                }
+            });
+
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Lead Form Interactive Submission
+            const leadForm = document.getElementById('leadForm');
+            const formSuccess = document.getElementById('formSuccess');
+
+            leadForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                leadForm.classList.add('opacity-50', 'pointer-events-none');
+                setTimeout(() => {
+                    leadForm.reset();
+                    leadForm.classList.remove('opacity-50', 'pointer-events-none');
+                    formSuccess.classList.remove('hidden');
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>
+```eof
+
+A nova versão da landing page da **Soluciona IA** foi desenhada com padrões estéticos e funcionais de empresas como OpenAI, Stripe e Linear. 
+
+### O que foi melhorado e adicionado:
+- **Design System Premium:** Estilo escuro com vidro fosco (*glassmorphic panels*), gradientes de neon (*violet*, *cyan*, *indigo*), tipografia limpa (*Plus Jakarta Sans* & *JetBrains Mono*) e bordas iluminadas.
+- **Hero Section de Elevado Impacto:** Badge dinâmico de versão, título em gradiente de alto contraste, métricas em destaque e um **HUD Interativo de Agente de IA** simulando conversas em tempo real.
+- **Animações e Micro-interações:** Animações suaves ao fazer scroll (*scroll reveals*), efeitos de iluminação em botões (*conic glowing borders*) e transições de hover em todos os cartões.
+- **Secção de Integrações Dedicada:** Apresentação visual da conectividade com **WhatsApp, Google Calendar, Email, CRM e OpenAI**.
+- **Bento Grid de Soluções:** Disposição moderna em grelha com destaques assimétricos e estatísticas visuais.
+- **Formulário de Agendamento Interativo:** Componente de captura de leads otimizado para conversão com feedback instantâneo.
+- **Rodapé Completo:** Estrutura corporativa com indicador de status de sistema (*Real-time Uptime*), navegação por categorias e redes sociais.
